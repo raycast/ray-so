@@ -12,6 +12,7 @@ import CloudflareFrame from "./frames/CloudflareFrame";
 import Auth0Frame from "./frames/Auth0Frame";
 import DefaultFrame from "./frames/DefaultFrame";
 import E2bFrame from "./frames/E2bFrame";
+import EffectFrame from "./frames/EffectFrame";
 import ElevenLabsFrame from "./frames/ElevenLabsFrame";
 import FirecrawlFrame from "./frames/FirecrawlFrame";
 import GeminiFrame from "./frames/GeminiFrame";
@@ -75,6 +76,8 @@ const Frame = ({ resize = true }: { resize?: boolean }) => {
         return <StripeFrame />;
       case THEMES.firecrawl.id:
         return <FirecrawlFrame />;
+      case THEMES.effect.id:
+        return <EffectFrame />;
       default:
         return <DefaultFrame />;
     }
