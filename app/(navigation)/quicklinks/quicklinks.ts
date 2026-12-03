@@ -630,6 +630,16 @@ const search: Quicklink[] = [
     name: "Search Qwant",
     link: "https://qwant.com/?q={Query}",
   },
+  {
+    id: "mac-app-index",
+    name: "Search Mac App Index",
+    description: "Search curated macOS apps on Mac App Index",
+    link: 'https://macappindex.com/apps?q={argument name="query"}',
+    author: {
+      name: "Mac App Index",
+      link: "https://macappindex.com",
+    },
+  },
 ];
 
 const shopping: Quicklink[] = [
