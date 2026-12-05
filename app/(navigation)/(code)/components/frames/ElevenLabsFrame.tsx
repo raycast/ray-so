@@ -2,8 +2,7 @@ import classNames from "classnames";
 import { useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
-import { showBackgroundAtom, windowWidthAtom } from "../../store";
-import { codeAtom } from "../../store/code";
+import { showBackgroundAtom } from "../../store";
 import { paddingAtom } from "../../store/padding";
 import { themeDarkModeAtom } from "../../store/themes";
 
@@ -15,44 +14,24 @@ const ElevenLabsFrame = () => {
   const darkMode = useAtomValue(themeDarkModeAtom);
   const padding = useAtomValue(paddingAtom);
   const showBackground = useAtomValue(showBackgroundAtom);
-  const windowWidth = useAtomValue(windowWidthAtom);
-  const code = useAtomValue(codeAtom);
 
   const windowRef = useRef<HTMLDivElement>(null);
   const [circleDiameter, setCircleDiameter] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const numberOfLines = Math.max(1, (code.match(/\n/g) || []).length + 1);
 
   useEffect(() => {
+    const codeWindow = windowRef.current;
+    if (!codeWindow) return;
+
     const updateCircleSize = () => {
-      if (windowRef.current) {
-        const boxWidth = windowRef.current.offsetWidth;
-        const boxHeight = windowRef.current.offsetHeight;
-        const diagonal = Math.sqrt(Math.pow(boxWidth, 2) + Math.pow(boxHeight, 2));
-        setCircleDiameter(diagonal);
-      }
+      setCircleDiameter(Math.hypot(codeWindow.offsetWidth, codeWindow.offsetHeight));
     };
 
     updateCircleSize();
 
-    const timeoutId = setTimeout(updateCircleSize, 0);
-
-    window.addEventListener("resize", updateCircleSize);
-    return () => {
-      window.removeEventListener("resize", updateCircleSize);
-      clearTimeout(timeoutId);
-    };
-  }, [windowWidth, numberOfLines, padding, isTransitioning]);
-
-  // Handle re-trigger when padding has finished changing
-  useEffect(() => {
-    const startId = setTimeout(() => setIsTransitioning(true), 0);
-    const endId = setTimeout(() => setIsTransitioning(false), 200);
-    return () => {
-      clearTimeout(startId);
-      clearTimeout(endId);
-    };
-  }, [padding]);
+    const observer = new ResizeObserver(updateCircleSize);
+    observer.observe(codeWindow, { box: "border-box" });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
@@ -68,7 +47,7 @@ const ElevenLabsFrame = () => {
       {!showBackground && <div data-ignore-in-export className={sharedStyles.transparentPattern}></div>}
       <div className={styles.window} ref={windowRef}>
         <span
-          className={classNames(styles.circle, isTransitioning && styles.isTransitioning)}
+          className={styles.circle}
           style={{
             width: `${circleDiameter}px`,
             height: `${circleDiameter}px`,
