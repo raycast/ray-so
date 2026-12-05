@@ -2,7 +2,7 @@
   display: grid;
   width: 100%;
   min-height: 0;
-  grid-template: auto / 1fr;
+  grid-template: auto / minmax(0, 1fr);
 
   &:after {
     content: attr(data-value) " ";
@@ -74,6 +74,7 @@
   grid-area: 1 / 1 / 2 / 2;
   letter-spacing: 0.1px;
   line-height: 22.5px;
+  overflow-wrap: anywhere;
   tab-size: 2;
   transition: padding 0.2s;
   white-space: pre-wrap;
