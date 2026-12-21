@@ -2,20 +2,20 @@
   "author": "Knurl",
   "authorUsername": "knurl-theme",
   "version": "1",
-  "name": "Knurl Garnet Light",
+  "name": "Knurl Poster Light",
   "appearance": "light",
   "colors": {
     "background": "#ffffff",
-    "backgroundSecondary": "#f5f5f7",
-    "text": "#1d1d1f",
-    "selection": "#cd2b52",
-    "loader": "#c4204b",
+    "backgroundSecondary": "#f5f5f5",
+    "text": "#272727",
+    "selection": "#ca5000",
+    "loader": "#9d1c00",
     "red": "#cd1526",
     "orange": "#aa4900",
     "yellow": "#8c6c00",
     "green": "#15761f",
     "blue": "#0063c9",
     "purple": "#855ac3",
-    "magenta": "#b5488c"
+    "magenta": "#9d1c00"
   }
 }
