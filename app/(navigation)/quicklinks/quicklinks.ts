@@ -426,6 +426,16 @@ const design: Quicklink[] = [
       link: "https://github.com/princeberenger",
     },
   },
+  {
+    id: "copysprig-symbols",
+    name: "Search CopySprig Symbols",
+    description: "Find a Unicode symbol by name or glyph, then press Enter to copy the first match",
+    link: 'https://copysprig.com/symbols/#find={argument name="Symbol"}',
+    author: {
+      name: "Ariel",
+      link: "https://github.com/ariel-hi",
+    },
+  },
 ];
 
 const communication: Quicklink[] = [
