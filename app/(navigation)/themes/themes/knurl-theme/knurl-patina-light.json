@@ -1,0 +1,21 @@
+{
+  "author": "Knurl",
+  "authorUsername": "knurl-theme",
+  "version": "1",
+  "name": "Knurl Patina Light",
+  "appearance": "light",
+  "colors": {
+    "background": "#ffffff",
+    "backgroundSecondary": "#f5f5f5",
+    "text": "#272727",
+    "selection": "#04873d",
+    "loader": "#006a2e",
+    "red": "#cd1526",
+    "orange": "#aa4900",
+    "yellow": "#8c6c00",
+    "green": "#15761f",
+    "blue": "#0063c9",
+    "purple": "#855ac3",
+    "magenta": "#006a2e"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "author": "Knurl",
+  "authorUsername": "knurl-theme",
+  "version": "1",
+  "name": "Knurl Patina Dark",
+  "appearance": "dark",
+  "colors": {
+    "background": "#272727",
+    "backgroundSecondary": "#202020",
+    "text": "#ebebeb",
+    "selection": "#04873d",
+    "loader": "#5cc678",
+    "red": "#ff5c59",
+    "orange": "#fa8c52",
+    "yellow": "#cca539",
+    "green": "#64bd65",
+    "blue": "#6eacff",
+    "purple": "#bd96ff",
+    "magenta": "#5cc678"
+  }
+}
