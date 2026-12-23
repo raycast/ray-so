@@ -10,8 +10,12 @@
 }
 
 .outerFrame {
+  composes: frameWidth;
   position: relative;
   overflow: hidden;
+}
+
+.frameWidth {
   min-width: 520px;
   max-width: 920px;
 }
