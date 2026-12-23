@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable jsx-a11y/alt-text */
 
-import { ImageResponse } from "@vercel/og";
+import { ImageResponse } from "next/og";
 import { RaycastLogoNegIcon } from "@raycast/icons";
 import { CSSProperties } from "react";
 import { Snippet } from "../snippets";
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 
     const interRegular = await fetch(new URL(`./Inter-Regular.ttf`, import.meta.url)).then((res) => res.arrayBuffer());
     const interSemiBold = await fetch(new URL(`./Inter-SemiBold.ttf`, import.meta.url)).then((res) =>
-      res.arrayBuffer()
+      res.arrayBuffer(),
     );
 
     const bgImageData = await fetch(new URL(`./og-bg.png`, import.meta.url)).then((res) => res.arrayBuffer());
@@ -133,7 +133,7 @@ export async function GET(request: Request) {
             style: "normal",
           },
         ],
-      }
+      },
     );
   } catch (e: any) {
     console.log(`${e.message}`);
