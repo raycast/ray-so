@@ -671,6 +671,15 @@ const shopping: Quicklink[] = [
       link: "https://github.com/SKaplanOfficial",
     },
   },
+  {
+    id: "priceinfo",
+    name: "Search PriceInfo",
+    description: "Compare European offers by model number or barcode",
+    link: "https://priceinfo.eu/search?q={Query}",
+    author: {
+      name: "vado-web",
+    },
+  },
 ];
 
 const entertainment: Quicklink[] = [
