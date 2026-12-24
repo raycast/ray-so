@@ -1,7 +1,7 @@
 .frame {
   --gradient-angle: 140deg;
   position: relative;
-  background: #0b0c11;
+  background: #0a0a0a;
 
   &.noBackground {
     background: transparent;
@@ -11,7 +11,7 @@
     }
 
     .window {
-      --nuxt-background: rgba(11, 12, 17, 0.95);
+      --nuxt-background: rgba(10, 10, 10, 0.95);
 
       &:before,
       &:after {
@@ -40,7 +40,7 @@
   border-radius: var(--radius);
   background-color: var(--nuxt-background);
   --radius: 10px;
-  --nuxt-background: #0b0c11;
+  --nuxt-background: #0a0a0a;
   --nuxt-border-gradient: linear-gradient(var(--gradient-angle), #00dc82, #00a86b);
 
   &:before {
