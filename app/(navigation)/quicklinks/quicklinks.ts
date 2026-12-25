@@ -765,6 +765,16 @@ const entertainment: Quicklink[] = [
     name: "Search Genius",
     link: "https://genius.com/search?q={Query}",
   },
+  {
+    id: "sportscore",
+    name: "Search SportScore",
+    description: "Live scores, fixtures and tables for a team, player or competition",
+    link: "https://sportscore.com/search/?q={Query}",
+    author: {
+      name: "SportScore Team",
+      link: "https://sportscore.com",
+    },
+  },
 ];
 
 const socials: Quicklink[] = [
