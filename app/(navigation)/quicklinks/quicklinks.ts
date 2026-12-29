@@ -888,6 +888,16 @@ const misc: Quicklink[] = [
     },
   },
   {
+    id: "domain-buyer-ideas",
+    name: "Find Buyer Ideas for a Domain",
+    description: "Enter a domain to explore possible audiences on domains.fun.",
+    link: "https://domains.fun/buyers#domain={query}",
+    author: {
+      name: "Markeljan Sokoli",
+      link: "https://github.com/markeljan",
+    },
+  },
+  {
     id: "shortcuts",
     name: "Run Apple Shortcut",
     description: "Run a Shortcut saved in your Shortcuts collection.",
