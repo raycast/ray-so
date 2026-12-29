@@ -1,0 +1,21 @@
+{
+  "author": "Knurl",
+  "authorUsername": "knurl-theme",
+  "version": "1",
+  "name": "Knurl Brass Light",
+  "appearance": "light",
+  "colors": {
+    "background": "#ffffff",
+    "backgroundSecondary": "#f5f5f5",
+    "text": "#272727",
+    "selection": "#a16812",
+    "loader": "#825901",
+    "red": "#cd1526",
+    "orange": "#aa4900",
+    "yellow": "#8c6c00",
+    "green": "#15761f",
+    "blue": "#0063c9",
+    "purple": "#855ac3",
+    "magenta": "#825901"
+  }
+}
