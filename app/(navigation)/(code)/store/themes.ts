@@ -650,8 +650,8 @@ export const THEMES: { [index: string]: Theme } = {
     id: "nuxt",
     name: "Nuxt",
     background: {
-      from: "#292D3E",
-      to: "#292D3E",
+      from: "#0A0A0A",
+      to: "#0A0A0A",
     },
     icon: NuxtLogo,
     iconUrl: NuxtLogoUrl,
