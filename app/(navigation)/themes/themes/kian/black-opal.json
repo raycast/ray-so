@@ -1,0 +1,21 @@
+{
+  "author": "Kian",
+  "authorUsername": "kian",
+  "version": "1",
+  "name": "Black Opal",
+  "appearance": "dark",
+  "colors": {
+    "background": "#000015",
+    "backgroundSecondary": "#003399",
+    "text": "#ffffff",
+    "selection": "#ae0dff",
+    "loader": "#00faff",
+    "red": "#ff0000",
+    "orange": "#ff7f00",
+    "yellow": "#ffff00",
+    "green": "#00ff00",
+    "blue": "#0064ff",
+    "purple": "#9436d3",
+    "magenta": "#dc1edc"
+  }
+}
