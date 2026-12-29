@@ -630,6 +630,16 @@ const search: Quicklink[] = [
     name: "Search Qwant",
     link: "https://qwant.com/?q={Query}",
   },
+  {
+    id: "google-web",
+    name: "Search Google Web",
+    link: "https://www.google.com/search?q={Query}&udm=web",
+    description: "Search Google in Web mode.",
+    author: {
+      name: "Zayadur",
+      link: "https://github.com/zayadur",
+    },
+  },
 ];
 
 const shopping: Quicklink[] = [
