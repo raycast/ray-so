@@ -2,8 +2,7 @@ import classNames from "classnames";
 import { useAtom, useAtomValue } from "jotai";
 import React, { useEffect, useRef, useState } from "react";
 
-import { showBackgroundAtom, windowWidthAtom } from "../../store";
-import { codeAtom } from "../../store/code";
+import { showBackgroundAtom } from "../../store";
 import { paddingAtom } from "../../store/padding";
 import { themeDarkModeAtom } from "../../store/themes";
 import useIsSafari from "../../util/useIsSafari";
@@ -16,47 +15,30 @@ const StripeFrame = () => {
   const darkMode = useAtomValue(themeDarkModeAtom);
   const [padding] = useAtom(paddingAtom);
   const [showBackground] = useAtom(showBackgroundAtom);
-  const code = useAtomValue(codeAtom);
-  const windowWidth = useAtomValue(windowWidthAtom);
   const isSafari = useIsSafari();
 
   const windowRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [innerWindowWidth, setInnerWindowWidth] = useState(0);
   const [frameHeight, setFrameHeight] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const numberOfLines = Math.max(1, (code.match(/\n/g) || []).length + 1);
 
   useEffect(() => {
+    const codeWindow = windowRef.current;
+    const frame = frameRef.current;
+    if (!codeWindow || !frame) return;
+
     const updateDimensions = () => {
-      if (windowRef.current) {
-        setInnerWindowWidth(windowRef.current.offsetWidth);
-      }
-      if (frameRef.current) {
-        setFrameHeight(frameRef.current.offsetHeight);
-      }
+      setInnerWindowWidth(codeWindow.offsetWidth);
+      setFrameHeight(frame.offsetHeight);
     };
 
     updateDimensions();
 
-    const timeoutId = setTimeout(updateDimensions, 0);
-
-    window.addEventListener("resize", updateDimensions);
-    return () => {
-      window.removeEventListener("resize", updateDimensions);
-      clearTimeout(timeoutId);
-    };
-  }, [windowWidth, numberOfLines, padding, isTransitioning]);
-
-  // Handle re-trigger when padding has finished changing
-  useEffect(() => {
-    const startId = setTimeout(() => setIsTransitioning(true), 0);
-    const endId = setTimeout(() => setIsTransitioning(false), 200);
-    return () => {
-      clearTimeout(startId);
-      clearTimeout(endId);
-    };
-  }, [padding]);
+    const observer = new ResizeObserver(updateDimensions);
+    observer.observe(codeWindow, { box: "border-box" });
+    observer.observe(frame, { box: "border-box" });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div

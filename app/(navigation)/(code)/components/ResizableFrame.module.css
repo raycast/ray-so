@@ -1,4 +1,5 @@
 .resizableFrame {
+  composes: frameWidth from "./Frame.module.css";
   position: relative;
   display: inline-block;
 

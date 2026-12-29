@@ -15,7 +15,7 @@ let minWidth = 520;
 
 const ResizableFrame: React.FC<PropsWithChildren> = ({ children }) => {
   const currentHandleRef = useRef<Handle>(undefined);
-  const windowRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const startWidthRef = useRef<number>(undefined);
   const startXRef = useRef<number>(undefined);
   const [windowWidth, setWindowWidth] = useAtom(windowWidthAtom);
@@ -66,7 +66,7 @@ const ResizableFrame: React.FC<PropsWithChildren> = ({ children }) => {
     (handle: Handle): MouseEventHandler<HTMLDivElement> =>
       (event) => {
         currentHandleRef.current = handle;
-        startWidthRef.current = windowRef.current!.offsetWidth;
+        startWidthRef.current = frameRef.current!.offsetWidth;
         startXRef.current = event.clientX;
         setResizing(true);
 
@@ -77,7 +77,11 @@ const ResizableFrame: React.FC<PropsWithChildren> = ({ children }) => {
   );
 
   return (
-    <div className={classnames(styles.resizableFrame, isResizing && styles.isResizing)}>
+    <div
+      className={classnames(styles.resizableFrame, isResizing && styles.isResizing)}
+      ref={frameRef}
+      style={{ width: windowWidth || "auto" }}
+    >
       <div
         className={classnames(styles.windowSizeDragPoint, styles.left)}
         onMouseDown={handleResizeFrameX("left")}
@@ -86,9 +90,7 @@ const ResizableFrame: React.FC<PropsWithChildren> = ({ children }) => {
         className={classnames(styles.windowSizeDragPoint, styles.right)}
         onMouseDown={handleResizeFrameX("right")}
       ></div>
-      <div ref={windowRef} style={{ width: windowWidth || "auto" }}>
-        {children}
-      </div>
+      {children}
 
       <CSSTransition
         nodeRef={resetWindowWidthRef}
