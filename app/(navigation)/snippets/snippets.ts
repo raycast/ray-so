@@ -379,6 +379,13 @@ const currency: Snippet[] = [
     keyword: "eth",
     type: "symbol",
   },
+  {
+    id: nanoid(),
+    text: "Ӿ",
+    name: "Nano",
+    keyword: "xno",
+    type: "symbol",
+  },
 ];
 
 const maths: Snippet[] = [
