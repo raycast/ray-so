@@ -43,6 +43,8 @@ import StripeLogo from "../assets/stripe/logo.svg";
 import StripeLogoUrl from "../assets/stripe/logo.svg?url";
 import Auth0Logo from "../assets/auth0.svg";
 import Auth0LogoUrl from "../assets/auth0.svg?url";
+import EffectLogo from "../assets/effect.svg";
+import EffectLogoUrl from "../assets/effect.svg?url";
 import { showLineNumbersAtom } from ".";
 import { createCssVariablesTheme } from "../util/theme-css-variables";
 import { BASE_URL } from "@/utils/common";
@@ -1697,6 +1699,65 @@ export const THEMES: { [index: string]: Theme } = {
         highlightBorder: "#3D3D3D",
         diffInserted: "#3DD68C",
         diffDeleted: "#FE6270",
+      }),
+    },
+  },
+  effect: {
+    id: "effect",
+    name: "Effect",
+    background: {
+      from: "#09090b", // background, zinc-950, from effect.website's global.css
+      to: "#09090b",
+    },
+    icon: EffectLogo,
+    iconUrl: EffectLogoUrl,
+    font: "jetbrains-mono",
+    partner: true,
+    lineNumbers: true,
+    syntax: {
+      // The syntax highlighting on effect.website: Expressive Code with GitHub Light and GitHub Dark
+      // (Effect-TS/website, apps/web/ec.config.mjs). Values are as the site renders them; Expressive Code
+      // raises a few GitHub colours to meet its contrast minimum, noted below. The highlight border is the
+      // foreground token from apps/web/src/styles/global.css
+      light: convertToShikiTheme({
+        foreground: "#24292e",
+        keyword: "#b5313e", // GitHub #d73a49, raised for contrast
+        string: "#032f62",
+        stringExpression: "#032f62",
+        link: "#032f62",
+        comment: "#5b636b", // GitHub #6a737d, raised for contrast
+        function: "#6f42c1",
+        constant: "#005cc5",
+        number: "#005cc5",
+        property: "#005cc5",
+        parameter: "#a34606", // GitHub #e36209, raised for contrast
+        punctuation: "#24292e",
+        objectLiteral: "#24292e",
+        highlight: "oklch(0.21 0.006 285.885 / 0.05)",
+        highlightHover: "oklch(0.21 0.006 285.885 / 0.03)",
+        highlightBorder: "oklch(0.21 0.006 285.885)", // foreground, zinc-900
+        diffInserted: "#22863a",
+        diffDeleted: "#b31d28",
+      }),
+      dark: convertToShikiTheme({
+        foreground: "#e1e4e8",
+        keyword: "#f97583",
+        string: "#9ecbff",
+        stringExpression: "#9ecbff",
+        link: "#dbedff",
+        comment: "#899198", // GitHub #6a737d, raised for contrast
+        function: "#b392f0",
+        constant: "#79b8ff",
+        number: "#79b8ff",
+        property: "#79b8ff",
+        parameter: "#ffab70",
+        punctuation: "#e1e4e8",
+        objectLiteral: "#e1e4e8",
+        highlight: "oklch(0.985 0 0 / 0.06)",
+        highlightHover: "oklch(0.985 0 0 / 0.04)",
+        highlightBorder: "oklch(0.985 0 0)", // foreground, zinc-50
+        diffInserted: "#85e89d",
+        diffDeleted: "#fdaeb7",
       }),
     },
   },

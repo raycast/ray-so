@@ -1,0 +1,115 @@
+/* Colours from effect.website (Effect-TS/website): page and text tokens from apps/web/src/styles/global.css, and the
+   code block background, border and line numbers as the site's Expressive Code blocks render them
+   (apps/web/ec.config.mjs) */
+.frame {
+  --effect-canvas: #09090b; /* background, zinc-950 */
+  --effect-surface: #111114; /* code background: zinc-900 at 60% over zinc-950, as rendered */
+  --effect-border: oklch(0.274 0.006 286.033); /* border, zinc-800 */
+  --effect-foreground: oklch(0.985 0 0); /* foreground, zinc-50 */
+  --effect-muted-foreground: oklch(0.705 0.015 286.067); /* muted-foreground, zinc-400 */
+  --line-number: #646c73; /* line numbers */
+
+  position: relative;
+}
+
+.frameLightMode {
+  --effect-canvas: #fff; /* background, white */
+  --effect-surface: #f8f8f9; /* code background: zinc-100 at 60% over white, as rendered */
+  --effect-border: oklch(0.92 0.004 286.32); /* border, zinc-200 */
+  --effect-foreground: oklch(0.21 0.006 285.885); /* foreground, zinc-900 */
+  --effect-muted-foreground: oklch(0.442 0.017 285.786); /* muted-foreground, zinc-600 */
+  --line-number: rgba(27, 31, 35, 0.39); /* line numbers */
+}
+
+.withBackground {
+  background: var(--effect-canvas);
+}
+
+/* The window's four border lines, continued out to the edges of the frame. A real element so html-to-image keeps it on
+   export */
+.guides {
+  --line: linear-gradient(var(--effect-border), var(--effect-border));
+
+  position: absolute;
+  background:
+    var(--line) left 0 top var(--effect-frame-padding) / 100% 1px no-repeat,
+    var(--line) left 0 bottom var(--effect-frame-padding) / 100% 1px no-repeat,
+    var(--line) left var(--effect-frame-padding) top 0 / 1px 100% no-repeat,
+    var(--line) right var(--effect-frame-padding) top 0 / 1px 100% no-repeat;
+  inset: 0;
+  pointer-events: none;
+}
+
+.window {
+  position: relative;
+  border: 1px solid var(--effect-border);
+  background: var(--effect-surface);
+}
+
+.header {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--effect-border);
+  gap: 12px;
+}
+
+.fileName {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 40px;
+  flex: 1;
+  align-items: center;
+  justify-content: start;
+  color: var(--effect-foreground);
+  font-family: var(--font-jetbrainsmono), monospace;
+  font-size: 13px;
+  line-height: 40px;
+  vertical-align: top;
+
+  input,
+  & > span,
+  &:after {
+    position: static;
+    z-index: 2;
+    width: auto;
+    min-width: 1em;
+    padding: 0;
+    border: none;
+    margin: 0;
+    appearance: none;
+    background: none;
+    font: inherit;
+    grid-area: 1 / 2;
+    letter-spacing: normal;
+    resize: none;
+    text-align: left;
+  }
+
+  & > span {
+    position: relative;
+    z-index: 1;
+    color: var(--effect-muted-foreground);
+  }
+
+  input {
+    color: inherit;
+  }
+
+  &:after {
+    content: attr(data-value) " ";
+    visibility: hidden;
+  }
+}
+
+.language {
+  flex: none;
+  margin-left: auto;
+  color: var(--effect-muted-foreground);
+  font-family: var(--font-jetbrainsmono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
